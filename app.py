@@ -13,7 +13,8 @@ def resource_path(relative_path):
         base_path = os.path.abspath(".")
     return os.path.join(base_path, relative_path)
 def get_db():
-    path = os.path.join(os.getcwd(), "database.db")
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(BASE_DIR, "database.db")
     return sqlite3.connect(path)
 def get_user_name(user_id):
     conn = get_db()
@@ -727,13 +728,11 @@ def my_grades():
 def logout():
     session.clear()
     return redirect("/")
-import webbrowser
-import threading
 
-def open_browser():
-    webbrowser.open("http://127.0.0.1:5000")
+
+import os
 
 if __name__ == "__main__":
-    threading.Timer(1, open_browser).start()
-    app.run(host ='0.0.0.0', port = 5000)
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
 
