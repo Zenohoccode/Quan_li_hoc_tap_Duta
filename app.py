@@ -316,6 +316,24 @@ def view_class(class_id):
     conn.close()
 
     return render_template("class.html", cls=cls, tests=tests)
+#=======================LAB========================
+@app.route("/lab")
+def lab():
+    labs = [
+        {
+            "name": "Axit - Bazơ",
+            "link": "https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_vi.html"
+        },
+        {
+            "name": "Mạch điện",
+            "link": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_vi.html"
+        },
+        {
+            "name": "Chuyển động",
+            "link": "https://phet.colorado.edu/sims/html/moving-man/latest/moving-man_vi.html"
+        }
+    ]
+    return render_template("lab.html", labs=labs)
 
 # ================= DO TEST =================
 @app.route("/do_test/<int:test_id>", methods=["GET","POST"])
