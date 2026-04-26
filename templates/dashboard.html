@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>🚀 Hệ thống Duta</h2>
+
+<div class="card">
+<h3>👤 ID: {{user_id}}</h3>
+</div>
+
+{% if role=="teacher" %}
+
+<!-- 🔥 TẠO LỚP -->
+<div class="card">
+<h3>➕ Tạo lớp</h3>
+<form method="post" action="/create_class" style="display:flex;gap:10px;">
+    <input name="classname" placeholder="Tên lớp" required>
+    <button>Tạo</button>
+</form>
+</div>
+
+<!-- 📚 DANH SÁCH LỚP -->
+{% for c in classes %}
+<div class="card">
+
+<h3>📚 {{c[1]}}</h3>
+
+<!-- ➕ THÊM HỌC SINH -->
+<form method="post" action="/add_student">
+    <input type="hidden" name="class_id" value="{{c[0]}}">
+    <input name="student_id" placeholder="ID học sinh">
+    <button>Thêm</button>
+</form>
+
+<!-- 👨‍🎓 DANH SÁCH HS -->
+<ul>
+{% for s in students[c[0]] %}
+<li>
+    {{s[1]}} ({{s[0]}})
+
+    <!-- 🔥 NÚT NHẬP ĐIỂM -->
+    <br>
+    <a href="/gradebook/{{s[0]}}/1">
+        <button>📊 HK1</button>
+    </a>
+
+    <a href="/gradebook/{{s[0]}}/2">
+        <button>📊 HK2</button>
+    </a>
+
+</li>
+{% endfor %}
+</ul>
+
+<!-- 🔥 NÚT -->
+<a href="/create_test/{{c[0]}}">
+    <button>📝 Tạo bài</button>
+</a>
+
+<a href="/ranking/{{c[0]}}">
+    <button>🏆 Xếp hạng</button>
+</a>
+
+</div>
+{% endfor %}
+
+<!-- 📝 BÀI KIỂM TRA -->
+<div class="card">
+<h3>📋 Bài đã tạo</h3>
+
+{% for t in all_tests %}
+<div class="card" style="background:#f9f9f9">
+
+<b>{{t[2]}}</b>  
+<br>
+⏱ {{t[3]}} phút  
+<br><br>
+
+<a href="/stats/{{t[0]}}">
+<button>📊 Thống kê</button>
+</a>
+
+<a href="/grade_list/{{t[0]}}">
+<button>✍️ Chấm bài</button>
+</a>
+
+</div>
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<!-- 🎓 HỌC SINH -->
+<div class="card">
+<h3>📚 Lớp của bạn</h3>
+
+{% for c in my_classes %}
+<div class="card" style="background:#f9f9f9">
+
+<b>{{c[1]}}</b>  
+<br>
+GV: {{c[3]}}
+
+<br><br>
+
+<a href="/class/{{c[0]}}">
+<button>📖 Vào lớp</button>
+</a>
+
+<a href="/ranking/{{c[0]}}">
+<button>🏆 Ranking</button>
+</a>
+
+</div>
+{% endfor %}
+
+<!-- 🔥 NÚT XEM ĐIỂM -->
+<a href="/my_grades">
+<button>📈 Xem bảng điểm</button>
+</a>
+
+<a href="/progress">
+<button>📊 Tiến bộ</button>
+</a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

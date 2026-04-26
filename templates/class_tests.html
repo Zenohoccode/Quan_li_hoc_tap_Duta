@@ -1,0 +1,20 @@
+<h2>📚 Bài kiểm tra</h2>
+
+{% for t in tests %}
+<div style="border:1px solid #ccc;padding:15px;margin:10px;border-radius:10px">
+
+<b>{{t[2]}}</b><br>
+⏱ {{t[3]}} phút | 📅 {{t[4]}}<br><br>
+
+{% if not done[loop.index0] %}
+<a href="/do_test/{{t[0]}}">
+<button style="background:green;color:white">Làm bài</button>
+</a>
+{% else %}
+<button disabled style="background:gray">Đã làm</button>
+{% endif %}
+
+</div>
+{% endfor %}
+
+<a href="/dashboard"><button>⬅ Quay lại</button></a>

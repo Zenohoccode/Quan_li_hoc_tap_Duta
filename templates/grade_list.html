@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>👨‍🎓 Chọn học sinh</h2>
+
+{% for s in students %}
+<div class="card">
+    {{s[1]}}
+
+    <a href="/grade/{{test_id}}/{{s[0]}}">
+        <button>✍️ Chấm bài</button>
+    </a>
+</div>
+{% endfor %}
+
+{% endblock %}

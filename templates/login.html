@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<style>
+body {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#f0f2f5;
+    font-family: Arial;
+}
+.box {
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:320px;
+    text-align:center;
+    box-shadow:0 0 10px gray;
+}
+input,button {
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+}
+button {
+    background:#007bff;
+    color:white;
+    border:none;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2>Đăng nhập</h2>
+
+{% if error %}
+<p style="color:red">{{error}}</p>
+{% endif %}
+
+<form method="post">
+<input name="username" placeholder="Tên đăng nhập">
+<input type="password" name="password" placeholder="Mật khẩu">
+<button>Đăng nhập</button>
+</form>
+
+<a href="/register">Chưa có tài khoản?</a>
+</div>
+</body>
+</html>

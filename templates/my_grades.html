@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="text-align:center;color:#4a6cf7">📊 BẢNG ĐIỂM HỌC SINH</h2>
+
+<style>
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+th{
+    background:#4a6cf7;
+    color:white;
+    padding:10px;
+}
+td{
+    text-align:center;
+    padding:10px;
+}
+tr:nth-child(even){
+    background:#f2f6ff;
+}
+.bad{
+    color:red;
+    font-weight:bold;
+}
+.good{
+    color:green;
+    font-weight:bold;
+}
+.avg{
+    font-weight:bold;
+    color:#333;
+}
+</style>
+
+<h3>📘 Học kì 1</h3>
+<table>
+<tr>
+<th>Môn</th>
+<th>TX1</th><th>TX2</th><th>TX3</th><th>TX4</th>
+<th>GK</th><th>CK</th>
+<th>TB</th>
+</tr>
+
+{% for d in data if d[2]==1 %}
+{% set total = (d[3] or 0) + (d[4] or 0) + (d[5] or 0) + (d[6] or 0)
+               + 2*(d[7] or 0) + 3*(d[8] or 0) %}
+{% set avg = (total / 9) | round(2) %}
+
+<tr>
+<td>{{d[1]}}</td>
+
+{% for i in range(3,9) %}
+<td class="{% if d[i] and d[i]|float < 5 %}bad{% endif %}">
+{{d[i] if d[i] else "-" }}
+</td>
+{% endfor %}
+
+<td class="avg {% if avg < 5 %}bad{% else %}good{% endif %}">
+{{avg}}
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<h3>📗 Học kì 2</h3>
+<table>
+<tr>
+<th>Môn</th>
+<th>TX1</th><th>TX2</th><th>TX3</th><th>TX4</th>
+<th>GK</th><th>CK</th>
+<th>TB</th>
+</tr>
+
+{% for d in data if d[2]==2 %}
+{% set total = (d[3] or 0) + (d[4] or 0) + (d[5] or 0) + (d[6] or 0)
+               + 2*(d[7] or 0) + 3*(d[8] or 0) %}
+{% set avg = (total / 9) | round(2) %}
+
+<tr>
+<td>{{d[1]}}</td>
+
+{% for i in range(3,9) %}
+<td class="{% if d[i] and d[i]|float < 5 %}bad{% endif %}">
+{{d[i] if d[i] else "-" }}
+</td>
+{% endfor %}
+
+<td class="avg {% if avg < 5 %}bad{% else %}good{% endif %}">
+{{avg}}
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hệ thống Duta</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI';
+    background:#f1f5f9;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:230px;
+    height:100vh;
+    position:fixed;
+    background:#1e293b;
+    color:white;
+    padding:20px;
+}
+
+.sidebar h2{
+    color:#38bdf8;
+}
+
+/* USER BOX */
+.user-box{
+    background:#334155;
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:20px;
+    transition:0.3s;
+}
+.user-box:hover{
+    transform:scale(1.05);
+}
+
+/* ROLE COLOR */
+.role-teacher{
+    color:#f87171;
+}
+.role-student{
+    color:#4ade80;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    margin:12px 0;
+    text-decoration:none;
+    padding:8px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#334155;
+}
+
+/* MAIN */
+.main{
+    margin-left:250px;
+    padding:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin:15px 0;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* BUTTON */
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+button:hover{
+    background:#1e40af;
+}
+
+/* INPUT */
+input, textarea, select{
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    width:100%;
+    margin:5px 0;
+}
+</style>
+<style>
+.card{
+    background:white;
+    padding:15px;
+    margin:15px 0;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>Trang chủ</h2>
+
+<div class="user-box">
+<p><b>👤 {{fullname}}</b></p>
+<p>🆔 ID: {{user_id}}</p>
+
+<p>
+🎓 
+{% if role=="teacher" %}
+<span class="role-teacher">Giáo viên</span>
+{% else %}
+<span class="role-student">Học sinh</span>
+{% endif %}
+</p>
+</div>
+
+<a href="/dashboard">🏠 Quay về</a>
+<a href="/logout">🚪 Đăng xuất</a>
+
+</div>
+
+<div class="main">
+{% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

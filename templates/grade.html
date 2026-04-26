@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Chấm bài</h2>
+
+<form method="post">
+
+{% for q in data %}
+<div class="card">
+
+<p><b>{{loop.index}}. {{q[1]}}</b></p>
+
+<p>✏ HS trả lời: {{q[4]}}</p>
+<p>🎯 Điểm tối đa: {{q[3]}}</p>
+
+{% if q[2] == "essay" %}
+    <input type="number"
+           name="score[]"
+           min="0"
+           max="{{q[3]}}"
+           step="0.25"
+           value="{{q[5] or 0}}">
+{% else %}
+    <p style="color:gray;">Tự chấm (không chỉnh sửa)</p>
+    <input type="hidden" name="score[]" value="{{q[5] or 0}}">
+{% endif %}
+
+<input type="hidden" name="qid[]" value="{{q[0]}}">
+
+</div>
+{% endfor %}
+
+<button type="submit">💾 Lưu điểm</button>
+
+</form>
+
+{% endblock %}

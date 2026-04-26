@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>🏆 Ranking</h2>
+
+<div class="card">
+<ol>
+{% for d in data %}
+<li>
+{% if loop.index==1 %}🥇{% endif %}
+{% if loop.index==2 %}🥈{% endif %}
+{% if loop.index==3 %}🥉{% endif %}
+{{d[0]}} - {{d[1]}} điểm
+</li>
+{% endfor %}
+</ol>
+</div>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>📝 Làm bài</h2>
+
+<div id="timer" style="font-size:20px;color:red;font-weight:bold;"></div>
+
+<form method="post" id="form">
+
+{% for q in qs %}
+<div class="card">
+
+<p><b>{{loop.index}}. {{q.question}}</b></p>
+
+{% if q.type == "mcq" %}
+
+<label><input type="radio" name="{{q.id}}" value="A"> A. {{q.options[0]}}</label><br>
+<label><input type="radio" name="{{q.id}}" value="B"> B. {{q.options[1]}}</label><br>
+<label><input type="radio" name="{{q.id}}" value="C"> C. {{q.options[2]}}</label><br>
+<label><input type="radio" name="{{q.id}}" value="D"> D. {{q.options[3]}}</label><br>
+
+{% elif q.type == "tf" %}
+
+<label><input type="radio" name="{{q.id}}" value="Đúng"> Đúng</label>
+<label><input type="radio" name="{{q.id}}" value="Sai"> Sai</label>
+
+{% elif q.type == "essay" %}
+
+<textarea name="{{q.id}}" placeholder="Nhập câu trả lời..." rows="4"></textarea>
+
+{% endif %}
+
+</div>
+{% endfor %}
+
+<button type="submit">📤 Nộp bài</button>
+
+</form>
+
+<script>
+let time = {{ time }} * 60;
+const form = document.getElementById("form");
+const timer = document.getElementById("timer");
+
+let t = setInterval(() => {
+    let m = Math.floor(time / 60);
+    let s = time % 60;
+
+    timer.innerHTML = `⏱ ${m}:${s < 10 ? "0"+s : s}`;
+
+    time--;
+
+    if (time < 0) {
+        clearInterval(t);
+        form.submit();
+    }
+}, 1000);
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) form.submit();
+});
+</script>
+
+{% endblock %}

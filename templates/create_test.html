@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Tạo bài</h2>
+
+<form method="post">
+
+<input name="title" placeholder="Tên bài"><br><br>
+<input name="time" placeholder="Thời gian (phút)"><br><br>
+
+<div id="questions"></div>
+
+<button type="button" onclick="addQ()">➕ Thêm câu</button>
+<button type="submit">Lưu</button>
+
+</form>
+
+<script>
+let i = 0;
+
+function addQ(){
+    i++;
+
+    let div = document.createElement("div");
+    div.className = "card";
+
+    div.innerHTML = `
+    <hr>
+    <h4>Câu ${i}</h4>
+
+    <p>Nội dung:</p>
+    <input name="q[]" placeholder="Nhập câu hỏi" required>
+
+    <p>Loại:</p>
+    <select name="type[]" onchange="changeType(this)">
+        <option value="mcq">Trắc nghiệm</option>
+        <option value="tf">Đúng/Sai</option>
+        <option value="essay">Tự luận</option>
+    </select>
+
+    <p>Điểm:</p>
+    <input name="score[]" type="number" value="1" min="0">
+
+    <!-- MCQ -->
+    <div class="mcq">
+        <p>A:</p><input name="A[]">
+        <p>B:</p><input name="B[]">
+        <p>C:</p><input name="C[]">
+        <p>D:</p><input name="D[]">
+
+        <p>Chọn đáp án đúng:</p>
+        <label><input type="radio" name="r_${i}" value="A"> A</label>
+        <label><input type="radio" name="r_${i}" value="B"> B</label>
+        <label><input type="radio" name="r_${i}" value="C"> C</label>
+        <label><input type="radio" name="r_${i}" value="D"> D</label>
+    </div>
+
+    <!-- TF -->
+    <div class="tf" style="display:none;">
+        <p>Chọn đáp án:</p>
+        <label><input type="radio" name="r_${i}" value="Đúng"> Đúng</label>
+        <label><input type="radio" name="r_${i}" value="Sai"> Sai</label>
+    </div>
+
+    <!-- ESSAY -->
+    <div class="essay" style="display:none;">
+        <p>Tự luận (không cần đáp án)</p>
+    </div>
+
+    <input type="hidden" name="correct[]" class="correct">
+    `;
+
+    document.getElementById("questions").appendChild(div);
+}
+
+// đổi loại câu hỏi
+function changeType(select){
+    let card = select.parentElement;
+
+    let mcq = card.querySelector(".mcq");
+    let tf = card.querySelector(".tf");
+    let essay = card.querySelector(".essay");
+
+    mcq.style.display = "none";
+    tf.style.display = "none";
+    essay.style.display = "none";
+
+    // reset đáp án
+    card.querySelector(".correct").value = "";
+    card.querySelectorAll("input[type=radio]").forEach(r => r.checked = false);
+
+    if(select.value == "mcq") mcq.style.display = "block";
+    else if(select.value == "tf") tf.style.display = "block";
+    else essay.style.display = "block";
+}
+
+// lưu đáp án khi click
+document.addEventListener("change", function(e){
+    if(e.target.type === "radio"){
+        let card = e.target.closest(".card");
+        let hidden = card.querySelector(".correct");
+        hidden.value = e.target.value;
+    }
+});
+</script>
+
+{% endblock %}

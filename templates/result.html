@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>📊 Kết quả bài làm</h2>
+<h3>🎯 Tổng điểm: {{score}}</h3>
+
+{% for r in results_detail %}
+<div class="card">
+
+<p><b>Câu {{loop.index}}. {{r.question}}</b></p>
+
+<!-- ===== TRẮC NGHIỆM ===== -->
+{% if r.type == "mcq" %}
+<div style="margin-left:10px;">
+
+    {% set opts = ["A","B","C","D"] %}
+    {% for i in range(4) %}
+        {% set opt = opts[i] %}
+        <p
+        {% if opt == r.correct %}
+            style="color:green;font-weight:bold;"
+        {% elif opt == r.your %}
+            style="color:red;"
+        {% endif %}
+        >
+        {{opt}}. {{r.options[i]}}
+
+        {% if opt == r.correct %} ✔ {% endif %}
+        {% if opt == r.your and opt != r.correct %} ❌ {% endif %}
+
+        </p>
+    {% endfor %}
+
+</div>
+{% endif %}
+
+<!-- ===== ĐÚNG / SAI ===== -->
+{% if r.type == "tf" %}
+<p>
+    Bạn chọn: <b>{{r.your}}</b><br>
+    Đáp án đúng: <b>{{r.correct}}</b>
+</p>
+{% endif %}
+
+<!-- ===== TỰ LUẬN ===== -->
+{% if r.type == "essay" %}
+
+<p>✏ Bài làm của bạn:</p>
+<div style="background:#f5f5f5;padding:10px;border-radius:8px;">
+    {{r.your}}
+</div>
+
+{% if r.essay_score is defined %}
+    {% if r.essay_score > 0 %}
+        <p style="color:green;">📝 Đã chấm: {{r.essay_score}} điểm</p>
+    {% else %}
+        <p style="color:orange;">📝 Đang chờ giáo viên chấm</p>
+    {% endif %}
+{% else %}
+    <p style="color:orange;">📝 Đang chờ giáo viên chấm</p>
+{% endif %}
+
+{% endif %}
+
+<!-- ===== ĐÚNG / SAI CHUNG ===== -->
+{% if r.type != "essay" %}
+    {% if r.is_correct %}
+        <p style="color:green;font-weight:bold;">✔ Đúng</p>
+    {% else %}
+        <p style="color:red;font-weight:bold;">❌ Sai</p>
+    {% endif %}
+{% endif %}
+
+</div>
+{% endfor %}
+
+<br>
+<a href="/dashboard">
+    <button style="padding:10px 20px;font-size:16px;">⬅ Quay về</button>
+</a>
+
+{% endblock %}

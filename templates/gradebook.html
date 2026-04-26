@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>📊 Nhập điểm HK{{semester}}</h2>
+
+<form method="post">
+
+<table border="1" cellpadding="10">
+<tr>
+<th>Môn</th>
+<th>TX1</th><th>TX2</th><th>TX3</th><th>TX4</th>
+<th>GK</th><th>CK</th>
+</tr>
+
+{% for sub in subjects %}
+<tr>
+<td>{{sub}}</td>
+
+<td><input name="{{sub}}_tx1" value="{{grade_map.get(sub, {}).get('tx1','')}}"></td>
+<td><input name="{{sub}}_tx2" value="{{grade_map.get(sub, {}).get('tx2','')}}"></td>
+<td><input name="{{sub}}_tx3" value="{{grade_map.get(sub, {}).get('tx3','')}}"></td>
+<td><input name="{{sub}}_tx4" value="{{grade_map.get(sub, {}).get('tx4','')}}"></td>
+
+<td><input name="{{sub}}_mid" value="{{grade_map.get(sub, {}).get('mid','')}}"></td>
+<td><input name="{{sub}}_final" value="{{grade_map.get(sub, {}).get('final','')}}"></td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+<button>Lưu điểm</button>
+
+</form>
+<br><br>
+
+<a href="/dashboard">
+<button type="button">⬅ Quay lại</button>
+</a>
+{% if msg %}
+<p style="color:green">{{msg}}</p>
+{% endif %}
+{% endblock %}

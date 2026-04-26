@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>📈 Tiến bộ học tập</h2>
+
+<canvas id="chart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+new Chart(document.getElementById("chart"), {
+    type: "line",
+    data: {
+        labels: {{labels|safe}},
+        datasets: [{
+            label: "Điểm",
+            data: {{scores|safe}},
+            fill: false,
+            tension: 0.3
+        }]
+    }
+});
+</script>
+
+{% endblock %}

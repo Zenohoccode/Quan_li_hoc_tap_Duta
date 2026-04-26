@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>📚 {{cls[1]}}</h2>
+
+<div class="card">
+{% for t in tests %}
+<p>
+{{t[2]}} - {{t[3]}} phút
+<a href="/do_test/{{t[0]}}"><button>Làm</button></a>
+</p>
+{% endfor %}
+</div>
+
+{% endblock %}
