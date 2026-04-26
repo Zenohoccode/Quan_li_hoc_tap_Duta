@@ -648,24 +648,7 @@ def grade(test_id, student_id):
     conn.close()
 
     return render_template("grade.html", data=data)
-# =================  LAB ===============
-@app.route("/lab")
-def lab():
-    labs = [
-        {
-            "name": "Axit - Bazơ",
-            "link": "https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_vi.html"
-        },
-        {
-            "name": "Mạch điện",
-            "link": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_vi.html"
-        },
-        {
-            "name": "Chuyển động",
-            "link": "https://phet.colorado.edu/sims/html/moving-man/latest/moving-man_vi.html"
-        }
-    ]
-    return render_template("lab.html", labs=labs)
+
 # ================= GV NHẬP ĐIỂM ==========
 @app.route("/gradebook/<int:student_id>/<int:semester>", methods=["GET","POST"])
 def gradebook(student_id, semester):
